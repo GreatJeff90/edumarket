@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -39,6 +40,7 @@
                     animation: {
                         'fade-in': 'fadeIn 0.5s ease-in-out',
                         'slide-up': 'slideUp 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
                     },
                     keyframes: {
                         fadeIn: {
@@ -48,6 +50,10 @@
                         slideUp: {
                             '0%': { transform: 'translateY(20px)', opacity: '0' },
                             '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
                         },
                     }
                 }
@@ -59,6 +65,10 @@
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .dark .glass-effect {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         .gradient-bg {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -86,52 +96,70 @@
         .nav-link:hover::after, .nav-link.active::after {
             width: 100%;
         }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
     </style>
 </head>
-<body class="font-sans bg-gray-50">
+<body class="font-sans bg-gray-50 dark:bg-secondary-900 transition-colors duration-300">
     <!-- Navigation -->
-    <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <nav class="bg-white dark:bg-secondary-800 shadow-lg sticky top-0 z-50 transition-colors duration-300">
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center py-4">
-                <a href="index.html" class="flex items-center space-x-2 text-xl font-bold text-primary-600">
+                <a href="index.html" class="flex items-center space-x-2 text-xl font-bold text-primary-600 dark:text-primary-400">
                     <i class="fas fa-graduation-cap"></i>
                     <span>EduMarket</span>
                 </a>
                 
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html" class="nav-link text-gray-700 hover:text-primary-600 active">Home</a>
-                    <a href="courses.html" class="nav-link text-gray-700 hover:text-primary-600">Courses</a>
-                    <a href="lecturers.html" class="nav-link text-gray-700 hover:text-primary-600">Lecturers</a>
-                    <a href="about.html" class="nav-link text-gray-700 hover:text-primary-600">About</a>
+                    <a href="index.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 active">Home</a>
+                    <a href="courses.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Courses</a>
+                    <a href="lecturers.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Lecturers</a>
+                    <a href="about.html" class="nav-link text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">About</a>
                 </div>
                 
                 <div class="flex items-center space-x-4">
-                    <button id="theme-toggle" class="p-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200">
+                    <button id="theme-toggle" class="p-2 rounded-full bg-gray-100 dark:bg-secondary-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-secondary-600 transition-colors">
                         <i class="fas fa-moon"></i>
                     </button>
-                    <a href="#" class="hidden md:inline-block bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg transition-colors">
+                    <a href="login.html" class="hidden md:inline-block bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg transition-colors">
                         <i class="fas fa-sign-in-alt mr-2"></i>Login
                     </a>
                     <div class="relative">
-                        <button id="cart-button" class="p-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 relative">
+                        <button id="cart-button" class="p-2 rounded-full bg-gray-100 dark:bg-secondary-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-secondary-600 transition-colors relative">
                             <i class="fas fa-shopping-cart"></i>
                             <span id="cart-count" class="absolute -top-1 -right-1 bg-accent-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
                         </button>
                     </div>
-                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg bg-gray-100 text-gray-700">
+                    <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-secondary-700 text-gray-700 dark:text-gray-300">
                         <i class="fas fa-bars"></i>
                     </button>
                 </div>
             </div>
             
             <!-- Mobile Menu -->
-            <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-gray-200">
+            <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-gray-200 dark:border-gray-700">
                 <div class="flex flex-col space-y-4">
-                    <a href="index.html" class="text-gray-700 hover:text-primary-600 font-medium">Home</a>
-                    <a href="courses.html" class="text-gray-700 hover:text-primary-600 font-medium">Courses</a>
-                    <a href="lecturers.html" class="text-gray-700 hover:text-primary-600 font-medium">Lecturers</a>
-                    <a href="about.html" class="text-gray-700 hover:text-primary-600 font-medium">About</a>
-                    <a href="#" class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-center transition-colors">
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium">Home</a>
+                    <a href="courses.html" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium">Courses</a>
+                    <a href="lecturers.html" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium">Lecturers</a>
+                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium">About</a>
+                    <a href="login.html" class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-center transition-colors">
                         <i class="fas fa-sign-in-alt mr-2"></i>Login
                     </a>
                 </div>
@@ -139,32 +167,41 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="gradient-bg text-white py-20">
-        <div class="container mx-auto px-4">
-            <div class="max-w-3xl mx-auto text-center animate-fade-in">
-                <h1 class="text-4xl md:text-5xl font-bold mb-6">Premium Educational Resources</h1>
-                <p class="text-xl mb-8 opacity-90">Access high-quality videos, PDFs, and materials created by expert lecturers</p>
+    <!-- Advanced Hero Section -->
+    <section class="gradient-bg text-white py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="floating-element absolute top-10 left-10 w-20 h-20 bg-white opacity-10 rounded-full"></div>
+        <div class="floating-element absolute bottom-20 right-20 w-16 h-16 bg-white opacity-10 rounded-full" style="animation-delay: 2s;"></div>
+        <div class="floating-element absolute top-1/3 right-1/4 w-12 h-12 bg-white opacity-10 rounded-full" style="animation-delay: 4s;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center animate-fade-in">
+                <div class="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+                    <span class="text-sm font-medium">🎓 Trusted by 50,000+ students worldwide</span>
+                </div>
                 
-                <div class="max-w-2xl mx-auto">
-                    <div class="flex bg-white rounded-lg overflow-hidden shadow-lg">
-                        <input type="text" placeholder="Search for courses, subjects, or lecturers..." class="flex-grow px-4 py-3 text-gray-800 focus:outline-none">
-                        <button class="bg-primary-500 hover:bg-primary-600 px-6 py-3 transition-colors">
-                            <i class="fas fa-search"></i>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Unlock Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-pink-300">Learning Potential</span></h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90 max-w-3xl mx-auto">Access premium educational resources created by world-class instructors. Learn at your own pace, anytime, anywhere.</p>
+                
+                <div class="max-w-2xl mx-auto mb-10">
+                    <div class="flex bg-white/20 backdrop-blur-sm rounded-xl overflow-hidden shadow-2xl p-1">
+                        <input type="text" placeholder="Search for courses, subjects, or lecturers..." class="flex-grow px-6 py-4 text-white bg-transparent placeholder-white/70 focus:outline-none">
+                        <button class="bg-white text-primary-600 hover:bg-gray-100 px-8 py-4 transition-colors font-semibold rounded-lg">
+                            <i class="fas fa-search mr-2"></i> Search
                         </button>
                     </div>
                 </div>
                 
-                <div class="mt-10 flex flex-wrap justify-center gap-4">
-                    <div class="flex items-center">
+                <div class="flex flex-wrap justify-center gap-6 text-lg">
+                    <div class="flex items-center bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
                         <i class="fas fa-video mr-2 text-primary-200"></i>
                         <span>1,200+ Video Courses</span>
                     </div>
-                    <div class="flex items-center">
+                    <div class="flex items-center bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
                         <i class="fas fa-file-pdf mr-2 text-primary-200"></i>
                         <span>850+ PDF Guides</span>
                     </div>
-                    <div class="flex items-center">
+                    <div class="flex items-center bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
                         <i class="fas fa-chalkboard-teacher mr-2 text-primary-200"></i>
                         <span>200+ Expert Lecturers</span>
                     </div>
@@ -173,127 +210,158 @@
         </div>
     </section>
 
+    <!-- Stats Section -->
+    <section class="py-12 bg-white dark:bg-secondary-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="stats-card text-white rounded-2xl p-6 text-center relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="text-3xl font-bold mb-2">50K+</div>
+                        <div class="text-white/80">Active Students</div>
+                    </div>
+                </div>
+                <div class="stats-card text-white rounded-2xl p-6 text-center relative overflow-hidden" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="relative z-10">
+                        <div class="text-3xl font-bold mb-2">2K+</div>
+                        <div class="text-white/80">Resources</div>
+                    </div>
+                </div>
+                <div class="stats-card text-white rounded-2xl p-6 text-center relative overflow-hidden" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="relative z-10">
+                        <div class="text-3xl font-bold mb-2">98%</div>
+                        <div class="text-white/80">Satisfaction Rate</div>
+                    </div>
+                </div>
+                <div class="stats-card text-white rounded-2xl p-6 text-center relative overflow-hidden" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <div class="relative z-10">
+                        <div class="text-3xl font-bold mb-2">24/7</div>
+                        <div class="text-white/80">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Featured Resources -->
-    <section class="py-16 bg-white">
+    <section class="py-16 bg-white dark:bg-secondary-900">
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-800 mb-4">Featured Resources</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">Discover our most popular educational materials created by top instructors</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">Featured Resources</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">Discover our most popular educational materials created by top instructors from around the world</p>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="featured-resources">
                 <!-- Resource cards will be dynamically loaded here -->
             </div>
             
             <div class="text-center mt-12">
-                <a href="courses.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-primary-500 hover:bg-primary-600 transition-colors">
-                    View All Resources
-                    <i class="fas fa-arrow-right ml-2"></i>
+                <a href="courses.html" class="inline-flex items-center px-8 py-4 border border-transparent text-base font-medium rounded-xl text-white bg-primary-500 hover:bg-primary-600 transition-all transform hover:scale-105 shadow-lg">
+                    Explore All Resources
+                    <i class="fas fa-arrow-right ml-3"></i>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- Categories Section -->
-    <section class="py-16 bg-gray-50">
+    <section class="py-16 bg-gray-50 dark:bg-secondary-800">
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-800 mb-4">Browse by Category</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">Find resources tailored to your learning needs</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">Browse by Category</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">Find resources tailored to your learning needs across various subjects</p>
             </div>
             
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <a href="courses.html?category=mathematics" class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 text-center group">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition-colors">
-                        <i class="fas fa-square-root-alt text-blue-600 text-2xl"></i>
+                <a href="courses.html?category=mathematics" class="bg-white dark:bg-secondary-700 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center group transform hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 dark:group-hover:bg-blue-800/50 transition-colors">
+                        <i class="fas fa-square-root-alt text-blue-600 dark:text-blue-400 text-3xl"></i>
                     </div>
-                    <h3 class="font-semibold text-gray-800 mb-2">Mathematics</h3>
-                    <p class="text-gray-600 text-sm">128 resources</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white mb-2 text-lg">Mathematics</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">128 resources</p>
                 </a>
                 
-                <a href="courses.html?category=science" class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 text-center group">
-                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition-colors">
-                        <i class="fas fa-flask text-green-600 text-2xl"></i>
+                <a href="courses.html?category=science" class="bg-white dark:bg-secondary-700 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center group transform hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 dark:group-hover:bg-green-800/50 transition-colors">
+                        <i class="fas fa-flask text-green-600 dark:text-green-400 text-3xl"></i>
                     </div>
-                    <h3 class="font-semibold text-gray-800 mb-2">Science</h3>
-                    <p class="text-gray-600 text-sm">96 resources</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white mb-2 text-lg">Science</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">96 resources</p>
                 </a>
                 
-                <a href="courses.html?category=history" class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 text-center group">
-                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-amber-200 transition-colors">
-                        <i class="fas fa-landmark text-amber-600 text-2xl"></i>
+                <a href="courses.html?category=history" class="bg-white dark:bg-secondary-700 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center group transform hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-amber-100 dark:bg-amber-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-amber-200 dark:group-hover:bg-amber-800/50 transition-colors">
+                        <i class="fas fa-landmark text-amber-600 dark:text-amber-400 text-3xl"></i>
                     </div>
-                    <h3 class="font-semibold text-gray-800 mb-2">History</h3>
-                    <p class="text-gray-600 text-sm">74 resources</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white mb-2 text-lg">History</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">74 resources</p>
                 </a>
                 
-                <a href="courses.html?category=languages" class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-300 text-center group">
-                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition-colors">
-                        <i class="fas fa-language text-purple-600 text-2xl"></i>
+                <a href="courses.html?category=languages" class="bg-white dark:bg-secondary-700 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center group transform hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 dark:group-hover:bg-purple-800/50 transition-colors">
+                        <i class="fas fa-language text-purple-600 dark:text-purple-400 text-3xl"></i>
                     </div>
-                    <h3 class="font-semibold text-gray-800 mb-2">Languages</h3>
-                    <p class="text-gray-600 text-sm">112 resources</p>
+                    <h3 class="font-semibold text-gray-800 dark:text-white mb-2 text-lg">Languages</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">112 resources</p>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- How It Works -->
-    <section class="py-16 bg-white">
+    <section class="py-16 bg-white dark:bg-secondary-900">
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-800 mb-4">How It Works</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">Get started with EduMarket in three simple steps</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">How It Works</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">Get started with EduMarket in three simple steps</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="text-center">
-                    <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <span class="text-primary-600 font-bold text-2xl">1</span>
+                <div class="text-center p-6 bg-gray-50 dark:bg-secondary-800 rounded-2xl transform hover:scale-105 transition-all duration-300">
+                    <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold shadow-lg">
+                        1
                     </div>
-                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Browse Resources</h3>
-                    <p class="text-gray-600">Explore our extensive library of educational materials across various subjects and formats.</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-4">Browse Resources</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Explore our extensive library of educational materials across various subjects and formats.</p>
                 </div>
                 
-                <div class="text-center">
-                    <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <span class="text-primary-600 font-bold text-2xl">2</span>
+                <div class="text-center p-6 bg-gray-50 dark:bg-secondary-800 rounded-2xl transform hover:scale-105 transition-all duration-300">
+                    <div class="w-24 h-24 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold shadow-lg">
+                        2
                     </div>
-                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Add to Cart</h3>
-                    <p class="text-gray-600">Select the resources you need and add them to your shopping cart for purchase.</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-4">Add to Cart</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Select the resources you need and add them to your shopping cart for purchase.</p>
                 </div>
                 
-                <div class="text-center">
-                    <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <span class="text-primary-600 font-bold text-2xl">3</span>
+                <div class="text-center p-6 bg-gray-50 dark:bg-secondary-800 rounded-2xl transform hover:scale-105 transition-all duration-300">
+                    <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold shadow-lg">
+                        3
                     </div>
-                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Download & Learn</h3>
-                    <p class="text-gray-600">After purchase, instantly access your resources and start learning right away.</p>
+                    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-4">Download & Learn</h3>
+                    <p class="text-gray-600 dark:text-gray-400">After purchase, instantly access your resources and start learning right away.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Testimonials -->
-    <section class="py-16 bg-gray-50">
+    <section class="py-16 bg-gray-50 dark:bg-secondary-800">
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-800 mb-4">What Our Students Say</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">Hear from learners who have transformed their education with our resources</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">What Our Students Say</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">Hear from learners who have transformed their education with our resources</p>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="bg-white rounded-xl p-6 shadow-md">
+                <div class="bg-white dark:bg-secondary-700 rounded-2xl p-6 shadow-lg transform hover:scale-105 transition-all duration-300">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
-                            <span class="text-primary-600 font-bold">JD</span>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" 
+                             alt="John Doe" class="w-12 h-12 rounded-full object-cover mr-4">
                         <div>
-                            <h4 class="font-semibold text-gray-800">John Doe</h4>
-                            <p class="text-gray-600 text-sm">Mathematics Student</p>
+                            <h4 class="font-semibold text-gray-800 dark:text-white">John Doe</h4>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Mathematics Student</p>
                         </div>
                     </div>
-                    <p class="text-gray-700">"The calculus video series completely transformed how I understand complex mathematical concepts. The explanations are clear and practical."</p>
+                    <p class="text-gray-700 dark:text-gray-300">"The calculus video series completely transformed how I understand complex mathematical concepts. The explanations are clear and practical."</p>
                     <div class="flex text-amber-400 mt-4">
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
@@ -303,17 +371,16 @@
                     </div>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 shadow-md">
+                <div class="bg-white dark:bg-secondary-700 rounded-2xl p-6 shadow-lg transform hover:scale-105 transition-all duration-300">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
-                            <span class="text-primary-600 font-bold">SJ</span>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" 
+                             alt="Sarah Johnson" class="w-12 h-12 rounded-full object-cover mr-4">
                         <div>
-                            <h4 class="font-semibold text-gray-800">Sarah Johnson</h4>
-                            <p class="text-gray-600 text-sm">Science Teacher</p>
+                            <h4 class="font-semibold text-gray-800 dark:text-white">Sarah Johnson</h4>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Science Teacher</p>
                         </div>
                     </div>
-                    <p class="text-gray-700">"As a teacher, I'm always looking for quality resources. EduMarket has become my go-to platform for engaging materials that my students love."</p>
+                    <p class="text-gray-700 dark:text-gray-300">"As a teacher, I'm always looking for quality resources. EduMarket has become my go-to platform for engaging materials that my students love."</p>
                     <div class="flex text-amber-400 mt-4">
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
@@ -323,17 +390,16 @@
                     </div>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 shadow-md">
+                <div class="bg-white dark:bg-secondary-700 rounded-2xl p-6 shadow-lg transform hover:scale-105 transition-all duration-300">
                     <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
-                            <span class="text-primary-600 font-bold">MR</span>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" 
+                             alt="Michael Rodriguez" class="w-12 h-12 rounded-full object-cover mr-4">
                         <div>
-                            <h4 class="font-semibold text-gray-800">Michael Rodriguez</h4>
-                            <p class="text-gray-600 text-sm">Language Learner</p>
+                            <h4 class="font-semibold text-gray-800 dark:text-white">Michael Rodriguez</h4>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">Language Learner</p>
                         </div>
                     </div>
-                    <p class="text-gray-700">"The Spanish learning kit helped me progress from beginner to intermediate in just three months. The structured approach made all the difference."</p>
+                    <p class="text-gray-700 dark:text-gray-300">"The Spanish learning kit helped me progress from beginner to intermediate in just three months. The structured approach made all the difference."</p>
                     <div class="flex text-amber-400 mt-4">
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
@@ -349,13 +415,13 @@
     <!-- CTA Section -->
     <section class="py-16 bg-primary-600 text-white">
         <div class="container mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold mb-6">Ready to Enhance Your Learning?</h2>
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Enhance Your Learning?</h2>
             <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of students and educators who are already using EduMarket to access premium educational resources.</p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="courses.html" class="bg-white text-primary-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-semibold transition-colors">
+                <a href="courses.html" class="bg-white text-primary-600 hover:bg-gray-100 px-8 py-4 rounded-xl font-semibold transition-all transform hover:scale-105 shadow-lg">
                     Browse Resources
                 </a>
-                <a href="#" class="bg-transparent border-2 border-white hover:bg-white hover:text-primary-600 px-6 py-3 rounded-lg font-semibold transition-colors">
+                <a href="signup.html" class="bg-transparent border-2 border-white hover:bg-white hover:text-primary-600 px-8 py-4 rounded-xl font-semibold transition-all transform hover:scale-105">
                     Become a Lecturer
                 </a>
             </div>
@@ -424,38 +490,38 @@
     </footer>
 
     <!-- Shopping Cart Sidebar -->
-    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-xl transform translate-x-full transition-transform duration-300 z-50">
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white dark:bg-secondary-800 shadow-xl transform translate-x-full transition-transform duration-300 z-50">
         <div class="flex flex-col h-full">
-            <div class="flex justify-between items-center p-4 border-b">
-                <h3 class="text-lg font-semibold text-gray-800">Your Cart</h3>
-                <button id="close-cart" class="p-2 rounded-full hover:bg-gray-100">
-                    <i class="fas fa-times text-gray-600"></i>
+            <div class="flex justify-between items-center p-4 border-b dark:border-gray-700">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Your Cart</h3>
+                <button id="close-cart" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-secondary-700 text-gray-600 dark:text-gray-300">
+                    <i class="fas fa-times"></i>
                 </button>
             </div>
             
             <div class="flex-grow p-4 overflow-y-auto">
                 <div id="cart-items">
                     <!-- Cart items will be dynamically loaded here -->
-                    <div class="text-center py-8 text-gray-500" id="empty-cart-message">
+                    <div class="text-center py-8 text-gray-500 dark:text-gray-400" id="empty-cart-message">
                         <i class="fas fa-shopping-cart text-4xl mb-4 opacity-30"></i>
                         <p>Your cart is empty</p>
                     </div>
                 </div>
             </div>
             
-            <div class="p-4 border-t bg-gray-50 hidden" id="cart-summary">
+            <div class="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-secondary-700 hidden" id="cart-summary">
                 <div class="space-y-2 mb-4">
                     <div class="flex justify-between">
-                        <span class="text-gray-600">Subtotal:</span>
-                        <span id="cart-subtotal" class="font-medium">$0.00</span>
+                        <span class="text-gray-600 dark:text-gray-300">Subtotal:</span>
+                        <span id="cart-subtotal" class="font-medium text-gray-800 dark:text-white">$0.00</span>
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-gray-600">Tax:</span>
-                        <span id="cart-tax" class="font-medium">$0.00</span>
+                        <span class="text-gray-600 dark:text-gray-300">Tax:</span>
+                        <span id="cart-tax" class="font-medium text-gray-800 dark:text-white">$0.00</span>
                     </div>
                     <div class="flex justify-between text-lg font-semibold">
-                        <span>Total:</span>
-                        <span id="cart-total" class="text-primary-600">$0.00</span>
+                        <span class="text-gray-800 dark:text-white">Total:</span>
+                        <span id="cart-total" class="text-primary-600 dark:text-primary-400">$0.00</span>
                     </div>
                 </div>
                 <button id="checkout-btn" class="w-full bg-primary-500 hover:bg-primary-600 text-white py-3 rounded-lg font-medium transition-colors">
@@ -554,7 +620,7 @@
         let cart = [];
 
         // DOM elements
-        const resourceGrid = document.querySelector('.grid');
+        const resourceGrid = document.getElementById('featured-resources');
         const cartCount = document.getElementById('cart-count');
         const cartItems = document.getElementById('cart-items');
         const emptyCartMessage = document.getElementById('empty-cart-message');
@@ -588,17 +654,16 @@
             });
             
             // Theme toggle
-            themeToggle.addEventListener('click', function() {
-                document.documentElement.classList.toggle('dark');
-                const icon = themeToggle.querySelector('i');
-                if (document.documentElement.classList.contains('dark')) {
-                    icon.classList.remove('fa-moon');
-                    icon.classList.add('fa-sun');
-                } else {
-                    icon.classList.remove('fa-sun');
-                    icon.classList.add('fa-moon');
-                }
-            });
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Check for saved theme preference or respect OS preference
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                updateThemeIcon(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeIcon(false);
+            }
         });
 
         // Display featured resources
@@ -607,26 +672,26 @@
             
             featuredResources.forEach(resource => {
                 const resourceCard = document.createElement('div');
-                resourceCard.className = 'resource-card bg-white rounded-xl overflow-hidden shadow-md';
+                resourceCard.className = 'resource-card bg-white dark:bg-secondary-800 rounded-2xl overflow-hidden shadow-lg';
                 
                 let typeIcon = '';
                 let typeColor = '';
                 switch(resource.type) {
                     case 'video':
                         typeIcon = 'fa-video';
-                        typeColor = 'bg-red-100 text-red-600';
+                        typeColor = 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400';
                         break;
                     case 'pdf':
                         typeIcon = 'fa-file-pdf';
-                        typeColor = 'bg-red-100 text-red-600';
+                        typeColor = 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400';
                         break;
                     case 'presentation':
                         typeIcon = 'fa-presentation';
-                        typeColor = 'bg-purple-100 text-purple-600';
+                        typeColor = 'bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400';
                         break;
                     default:
                         typeIcon = 'fa-file-alt';
-                        typeColor = 'bg-blue-100 text-blue-600';
+                        typeColor = 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400';
                 }
                 
                 resourceCard.innerHTML = `
@@ -637,11 +702,11 @@
                         </span>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-semibold text-gray-800 mb-2">${resource.title}</h3>
-                        <p class="text-gray-600 mb-4">${resource.description}</p>
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-2">${resource.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">${resource.description}</p>
                         <div class="flex justify-between items-center mb-4">
                             <div>
-                                <span class="text-2xl font-bold text-primary-600">$${resource.price.toFixed(2)}</span>
+                                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">$${resource.price.toFixed(2)}</span>
                             </div>
                             <div class="flex items-center">
                                 <div class="flex text-amber-400 mr-2">
@@ -649,14 +714,14 @@
                                     ${resource.rating % 1 !== 0 ? '<i class="fas fa-star-half-alt"></i>' : ''}
                                     ${'<i class="far fa-star"></i>'.repeat(5 - Math.ceil(resource.rating))}
                                 </div>
-                                <span class="text-gray-500 text-sm">(${resource.reviews})</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm">(${resource.reviews})</span>
                             </div>
                         </div>
-                        <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                        <div class="flex justify-between items-center text-sm text-gray-500 dark:text-gray-400 mb-4">
                             <span><i class="fas fa-user-graduate mr-1"></i> ${resource.lecturer}</span>
                             <span>${resource.subject}</span>
                         </div>
-                        <button class="w-full bg-primary-500 hover:bg-primary-600 text-white py-2 rounded-lg font-medium transition-colors add-to-cart" data-id="${resource.id}">
+                        <button class="w-full bg-primary-500 hover:bg-primary-600 text-white py-3 rounded-xl font-medium transition-colors add-to-cart" data-id="${resource.id}">
                             <i class="fas fa-cart-plus mr-2"></i> Add to Cart
                         </button>
                     </div>
@@ -761,24 +826,24 @@
                 subtotal += itemTotal;
                 
                 const cartItem = document.createElement('div');
-                cartItem.className = 'flex items-center py-4 border-b border-gray-200';
+                cartItem.className = 'flex items-center py-4 border-b border-gray-200 dark:border-gray-700';
                 cartItem.innerHTML = `
                     <img src="${item.image}" class="w-16 h-16 object-cover rounded-lg mr-4" alt="${item.title}">
                     <div class="flex-grow">
-                        <h4 class="font-medium text-gray-800">${item.title}</h4>
-                        <p class="text-gray-500 text-sm">${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</p>
+                        <h4 class="font-medium text-gray-800 dark:text-white">${item.title}</h4>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</p>
                         <div class="flex items-center mt-2">
-                            <button class="text-gray-500 hover:text-gray-700 decrease-quantity" data-id="${item.id}">
+                            <button class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 decrease-quantity" data-id="${item.id}">
                                 <i class="fas fa-minus-circle"></i>
                             </button>
-                            <span class="mx-2 text-gray-700">${item.quantity}</span>
-                            <button class="text-gray-500 hover:text-gray-700 increase-quantity" data-id="${item.id}">
+                            <span class="mx-2 text-gray-700 dark:text-gray-300">${item.quantity}</span>
+                            <button class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 increase-quantity" data-id="${item.id}">
                                 <i class="fas fa-plus-circle"></i>
                             </button>
-                            <span class="ml-auto font-medium text-gray-800">$${itemTotal.toFixed(2)}</span>
+                            <span class="ml-auto font-medium text-gray-800 dark:text-white">$${itemTotal.toFixed(2)}</span>
                         </div>
                     </div>
-                    <button class="ml-4 text-red-500 hover:text-red-700 remove-item" data-id="${item.id}">
+                    <button class="ml-4 text-red-500 hover:text-red-700 dark:hover:text-red-400 remove-item" data-id="${item.id}">
                         <i class="fas fa-trash"></i>
                     </button>
                 `;
@@ -835,8 +900,31 @@
                 return;
             }
             
-            alert('Checkout functionality would be implemented here!');
-            // In a real application, this would redirect to a checkout page
+            window.location.href = 'checkout.html';
+        }
+
+        // Theme toggle functionality
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+                updateThemeIcon(false);
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+                updateThemeIcon(true);
+            }
+        }
+
+        function updateThemeIcon(isDark) {
+            const icon = themeToggle.querySelector('i');
+            if (isDark) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
         }
     </script>
 </body>

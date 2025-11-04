@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - EduMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="index.html" class="flex items-center space-x-2 text-xl font-bold text-blue-600">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduMarket</span>
+                </a>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center text-sm text-gray-600">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full">Step 2 of 3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Page -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Progress Steps -->
+            <div class="flex justify-center mb-12">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                            1
+                        </div>
+                        <span class="ml-2 font-semibold text-blue-600">Cart</span>
+                    </div>
+                    <div class="w-16 h-1 bg-blue-600"></div>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                            2
+                        </div>
+                        <span class="ml-2 font-semibold text-blue-600">Checkout</span>
+                    </div>
+                    <div class="w-16 h-1 bg-gray-300"></div>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center text-sm font-semibold">
+                            3
+                        </div>
+                        <span class="ml-2 font-semibold text-gray-500">Confirmation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Checkout Form -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <h2 class="text-xl font-semibold mb-6">Payment Information</h2>
+                        
+                        <!-- Payment Method -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-4">Payment Method</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                                <label class="relative">
+                                    <input type="radio" name="payment" class="sr-only" checked>
+                                    <div class="border-2 border-blue-500 rounded-lg p-4 text-center cursor-pointer bg-blue-50">
+                                        <i class="fab fa-cc-visa text-blue-600 text-2xl mb-2"></i>
+                                        <p class="font-medium">Credit Card</p>
+                                    </div>
+                                </label>
+                                <label class="relative">
+                                    <input type="radio" name="payment" class="sr-only">
+                                    <div class="border-2 border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:border-gray-400">
+                                        <i class="fab fa-paypal text-blue-600 text-2xl mb-2"></i>
+                                        <p class="font-medium">PayPal</p>
+                                    </div>
+                                </label>
+                                <label class="relative">
+                                    <input type="radio" name="payment" class="sr-only">
+                                    <div class="border-2 border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:border-gray-400">
+                                        <i class="fas fa-university text-gray-600 text-2xl mb-2"></i>
+                                        <p class="font-medium">Bank Transfer</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Credit Card Form -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Card Number</label>
+                                <input type="text" placeholder="1234 5678 9012 3456" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Expiry Date</label>
+                                    <input type="text" placeholder="MM/YY" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">CVV</label>
+                                    <input type="text" placeholder="123" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Cardholder Name</label>
+                                <input type="text" placeholder="John Doe" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Billing Address -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold mb-6">Billing Address</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                                <input type="text" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
+                                <input type="text" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">ZIP Code</label>
+                                <input type="text" class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-xl shadow-lg p-6 sticky top-24">
+                        <h3 class="font-semibold text-lg mb-4">Order Summary</h3>
+                        
+                        <!-- Order Items -->
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" 
+                                         alt="Advanced Calculus" class="w-12 h-12 object-cover rounded-lg mr-3">
+                                    <div>
+                                        <p class="font-medium text-sm">Calculus Series</p>
+                                        <p class="text-gray-600 text-xs">Dr. Sarah Johnson</p>
+                                    </div>
+                                </div>
+                                <span class="font-semibold">$29.99</span>
+                            </div>
+                            
+                            <!-- More order items... -->
+                        </div>
+
+                        <!-- Pricing Breakdown -->
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Subtotal</span>
+                                <span class="font-semibold">$84.97</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Discount</span>
+                                <span class="text-green-600 font-semibold">-$10.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Tax</span>
+                                <span class="font-semibold">$7.50</span>
+                            </div>
+                            <div class="border-t border-gray-200 pt-3">
+                                <div class="flex justify-between text-lg font-semibold">
+                                    <span>Total</span>
+                                    <span class="text-blue-600">$82.47</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="mb-6">
+                            <label class="flex items-start">
+                                <input type="checkbox" class="mt-1 mr-3 rounded text-blue-600">
+                                <span class="text-sm text-gray-600">
+                                    I agree to the <a href="#" class="text-blue-600 hover:underline">Terms of Service</a> and <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a>
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Complete Purchase Button -->
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors mb-4">
+                            Complete Purchase
+                        </button>
+
+                        <!-- Security Assurance -->
+                        <div class="text-center">
+                            <div class="flex justify-center space-x-4 mb-2">
+                                <i class="fas fa-lock text-green-600"></i>
+                                <i class="fas fa-shield-alt text-blue-600"></i>
+                                <i class="fas fa-credit-card text-purple-600"></i>
+                            </div>
+                            <p class="text-gray-600 text-xs">Secure SSL encrypted payment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 text-xl font-bold text-blue-600">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduMarket</span>
+                </a>
+                    <p class="text-gray-400 mb-4">Connecting educators with learners through high-quality educational resources.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="courses.html" class="text-gray-400 hover:text-white transition-colors">Courses</a></li>
+                        <li><a href="lecturers.html" class="text-gray-400 hover:text-white transition-colors">Lecturers</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="courses.html?type=video" class="text-gray-400 hover:text-white transition-colors">Videos</a></li>
+                        <li><a href="courses.html?type=pdf" class="text-gray-400 hover:text-white transition-colors">PDFs</a></li>
+                        <li><a href="courses.html?type=presentation" class="text-gray-400 hover:text-white transition-colors">Presentations</a></li>
+                        <li><a href="courses.html?type=other" class="text-gray-400 hover:text-white transition-colors">Worksheets</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Subscribe to Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Get updates on new resources and courses.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-grow px-4 py-2 rounded-l-lg text-gray-800 focus:outline-none">
+                        <button class="bg-primary-500 hover:bg-primary-600 px-4 py-2 rounded-r-lg transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 EduMarket. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
