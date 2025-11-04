@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Lecturers - EduMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="index.html" class="flex items-center space-x-2 text-xl font-bold text-primary-600">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduMarket</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary-600">Home</a>
+                    <a href="courses.html" class="text-gray-700 hover:text-primary-600">Courses</a>
+                    <a href="lecturers.html" class="text-primary-600 font-medium">Lecturers</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary-600">About</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="dashboard.html" class="hidden md:inline-block bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        <i class="fas fa-user mr-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Lecturers Hero -->
+    <section class="bg-gradient-to-r from-primary-600 to-blue-700 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Meet Our Expert Lecturers</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Learn from industry professionals and academic experts dedicated to your educational success</p>
+        </div>
+    </section>
+
+    <!-- Lecturers Grid -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <!-- Search and Filter -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <div class="w-full md:w-64 mb-4 md:mb-0">
+                    <div class="relative">
+                        <input type="text" placeholder="Search lecturers..." class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <select class="border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <option>All Subjects</option>
+                        <option>Mathematics</option>
+                        <option>Science</option>
+                        <option>History</option>
+                        <option>Languages</option>
+                    </select>
+                    <select class="border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <option>Sort by: Rating</option>
+                        <option>Sort by: Experience</option>
+                        <option>Sort by: Resources</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Lecturers Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Lecturer Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" 
+                                 alt="Dr. Sarah Johnson" class="w-16 h-16 rounded-full object-cover mr-4">
+                            <div>
+                                <h3 class="font-semibold text-lg">Dr. Sarah Johnson</h3>
+                                <p class="text-primary-600">Mathematics Expert</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">PhD in Applied Mathematics with 10+ years of teaching experience at university level.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="flex text-amber-400 mr-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm">4.8 (124 reviews)</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <span><i class="fas fa-book mr-1"></i> 12 Resources</span>
+                            <span><i class="fas fa-graduation-cap mr-1"></i> 2.4K Students</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <span class="bg-blue-100 text-blue-600 px-2 py-1 rounded-full text-xs">Calculus</span>
+                            <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs">Algebra</span>
+                            <span class="bg-purple-100 text-purple-600 px-2 py-1 rounded-full text-xs">Statistics</span>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 px-6 py-4 bg-gray-50">
+                        <button class="w-full bg-primary-500 hover:bg-primary-600 text-white py-2 rounded-lg transition-colors">
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lecturer Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" 
+                                 alt="Prof. Michael Chen" class="w-16 h-16 rounded-full object-cover mr-4">
+                            <div>
+                                <h3 class="font-semibold text-lg">Prof. Michael Chen</h3>
+                                <p class="text-primary-600">Chemistry Specialist</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">Former research scientist with publications in top chemistry journals. Passionate about making chemistry accessible.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="flex text-amber-400 mr-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm">5.0 (87 reviews)</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <span><i class="fas fa-book mr-1"></i> 8 Resources</span>
+                            <span><i class="fas fa-graduation-cap mr-1"></i> 1.8K Students</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <span class="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs">Organic</span>
+                            <span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs">Biochemistry</span>
+                            <span class="bg-yellow-100 text-yellow-600 px-2 py-1 rounded-full text-xs">Analytical</span>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 px-6 py-4 bg-gray-50">
+                        <button class="w-full bg-primary-500 hover:bg-primary-600 text-white py-2 rounded-lg transition-colors">
+                            View Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- More lecturer cards... -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center mt-12">
+                <nav class="flex items-center space-x-2">
+                    <button class="px-4 py-2 rounded-lg border border-gray-300 text-gray-500 hover:bg-gray-50">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="px-4 py-2 rounded-lg bg-primary-500 text-white">1</button>
+                    <button class="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50">2</button>
+                    <button class="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50">3</button>
+                    <button class="px-4 py-2 rounded-lg border border-gray-300 text-gray-500 hover:bg-gray-50">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Lecturer CTA -->
+    <section class="py-16 bg-primary-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Share Your Knowledge</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join our community of expert educators and reach thousands of students worldwide</p>
+            <button class="bg-white text-primary-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition-colors">
+                Become a Lecturer
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 text-xl font-bold text-blue-600">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduMarket</span>
+                </a>
+                    <p class="text-gray-400 mb-4">Connecting educators with learners through high-quality educational resources.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="courses.html" class="text-gray-400 hover:text-white transition-colors">Courses</a></li>
+                        <li><a href="lecturers.html" class="text-gray-400 hover:text-white transition-colors">Lecturers</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="courses.html?type=video" class="text-gray-400 hover:text-white transition-colors">Videos</a></li>
+                        <li><a href="courses.html?type=pdf" class="text-gray-400 hover:text-white transition-colors">PDFs</a></li>
+                        <li><a href="courses.html?type=presentation" class="text-gray-400 hover:text-white transition-colors">Presentations</a></li>
+                        <li><a href="courses.html?type=other" class="text-gray-400 hover:text-white transition-colors">Worksheets</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Subscribe to Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Get updates on new resources and courses.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-grow px-4 py-2 rounded-l-lg text-gray-800 focus:outline-none">
+                        <button class="bg-primary-500 hover:bg-primary-600 px-4 py-2 rounded-r-lg transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 EduMarket. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
